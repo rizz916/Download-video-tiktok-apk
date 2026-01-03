@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RizzXplorz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a0a;
+            color: #e0e0e0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* LOADING SCREEN 4.5 DETIK */
+        #initialLoading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .loading-logo {
+            font-size: 48px;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: 10px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        .loading-bar-container {
+            width: 300px;
+            height: 2px;
+            background: rgba(255,255,255,0.1);
+            margin-bottom: 15px;
+            border-radius: 1px;
+            overflow: hidden;
+        }
+
+        .loading-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #000, #fff, #000);
+            animation: loadingProgress 4.5s ease-out forwards;
+        }
+
+        @keyframes loadingProgress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        .loading-percent {
+            font-size: 12px;
+            color: #888;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .loading-text {
+            font-size: 10px;
+            color: #666;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* BACKGROUND */
+        .bg-pattern {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255,255,255,0.02) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255,255,255,0.01) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            width: 90%;
+            max-width: 420px;
+            background: rgba(15, 15, 15, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 35px 25px;
+            backdrop-filter: blur(20px);
+            box-shadow: 
+                0 0 60px rgba(255, 255, 255, 0.03),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+            display: none;
+        }
+
+        .container.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* HEADER */
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .header::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 1px;
+            background: rgba(255,255,255,0.1);
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 300;
+            color: #fff;
+            letter-spacing: 8px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            font-size: 11px;
+            color: #888;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* PROFILE IMAGE */
+        .profile-container {
+            width: 100%;
+            max-width: 370px;
+            height: 200px;
+            margin: 25px auto;
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.15);
+            filter: grayscale(20%);
+            transition: all 0.4s;
+        }
+
+        .profile-container:hover {
+            filter: grayscale(0%);
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* STATUS BADGE */
+        .status {
+            display: inline-block;
+            padding: 8px 25px;
+            background: rgba(255,255,255,0.05);
+            color: #aaa;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 20px;
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin: 10px 0 25px;
+            text-transform: uppercase;
+        }
+
+        /* WHATSAPP BUTTON */
+        .wa-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            padding: 18px;
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 15px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 25px;
+            text-decoration: none;
+            font-size: 14px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wa-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 15px;
+            pointer-events: none;
+        }
+
+        .wa-btn:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.25);
+            transform: translateY(-2px);
+        }
+
+        /* SEPARATOR */
+        .separator { 
+            height: 1px; 
+            width: 100%; 
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent); 
+            margin: 25px 0; 
+        }
+
+        /* INPUT */
+        .input-group {
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .url-input {
+            width: 100%;
+            padding: 18px 20px;
+            background: rgba(30, 30, 30, 0.7);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 15px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .url-input:focus {
+            border: 1px solid rgba(255,255,255,0.3);
+            background: rgba(40, 40, 40, 0.8);
+            box-shadow: 0 0 0 1px rgba(255,255,255,0.1);
+        }
+
+        .url-input::placeholder {
+            color: #666;
+        }
+
+        /* BUTTONS */
+        .btn-container {
+            display: flex;
+            gap: 12px;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 18px;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 15px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 15px;
+            pointer-events: none;
+        }
+
+        .btn-primary {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: rgba(255,255,255,0.15);
+            border-color: rgba(255,255,255,0.25);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            color: #aaa;
+            border-color: rgba(255,255,255,0.15);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.05);
+            border-color: rgba(255,255,255,0.25);
+            color: #fff;
+        }
+
+        /* RESET BUTTON */
+        .reset-btn {
+            width: 100%;
+            padding: 14px;
+            background: transparent;
+            color: #666;
+            border: 1px dashed rgba(255,255,255,0.15);
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 11px;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            margin-top: 10px;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .reset-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            pointer-events: none;
+        }
+
+        .reset-btn:hover {
+            border-color: rgba(255,255,255,0.25);
+            color: #aaa;
+        }
+
+        /* INSTRUCTIONS TOXIC */
+        .instructions {
+            margin-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 25px;
+            position: relative;
+        }
+
+        .instructions::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(30, 30, 30, 0.5);
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+        }
+
+        .step::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            pointer-events: none;
+        }
+
+        .step-number {
+            width: 28px;
+            height: 28px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+            font-size: 12px;
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .step-content b {
+            display: block;
+            color: #fff;
+            margin-bottom: 5px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .step-content span {
+            color: #888;
+            font-size: 12px;
+        }
+
+        /* FOOTER */
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 20px;
+            position: relative;
+        }
+
+        .footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .copyright {
+            font-size: 10px;
+            color: #555;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* PAGE 2 - RESULT */
+        #result {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+
+        #result.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* VIDEO PREVIEW */
+        .video-preview {
+            width: 100%;
+            aspect-ratio: 9/16;
+            border-radius: 20px;
+            object-fit: cover;
+            border: 1px solid rgba(255,255,255,0.15);
+            margin: 20px 0;
+            background: #111;
+            position: relative;
+        }
+
+        .video-preview::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            pointer-events: none;
+        }
+
+        /* AUTHOR INFO */
+        .author-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(30, 30, 30, 0.5);
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.15);
+            position: relative;
+        }
+
+        .author-info::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 15px;
+            pointer-events: none;
+        }
+
+        .author-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .author-name {
+            font-weight: 500;
+            font-size: 15px;
+            color: #fff;
+        }
+
+        .video-title {
+            font-size: 13px;
+            color: #aaa;
+            margin: 15px 0;
+            line-height: 1.5;
+            text-align: center;
+            padding: 0 10px;
+        }
+
+        /* DOWNLOAD OPTIONS */
+        .download-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .download-btn {
+            padding: 18px;
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            font-size: 14px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .download-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 12px;
+            pointer-events: none;
+        }
+
+        .download-btn:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.25);
+            transform: translateY(-2px);
+        }
+
+        /* BACK BUTTON */
+        .back-btn {
+            width: 100%;
+            padding: 16px;
+            background: transparent;
+            color: #888;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 12px;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            margin-top: 10px;
+            position: relative;
+        }
+
+        .back-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            pointer-events: none;
+        }
+
+        .back-btn:hover {
+            border-color: rgba(255,255,255,0.25);
+            color: #fff;
+        }
+
+        /* LOADER */
+        #loaderOverlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .loader {
+            width: 40px;
+            height: 40px;
+            border: 2px solid rgba(255,255,255,0.1);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loader-text {
+            margin-top: 20px;
+            color: #aaa;
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+    <!-- LOADING SCREEN 4.5 DETIK -->
+    <div id="initialLoading">
+        <div class="loading-logo">RIZZX</div>
+        <div class="loading-bar-container">
+            <div class="loading-bar"></div>
+        </div>
+        <div class="loading-percent" id="loadingPercent">0%</div>
+        <div class="loading-text">Loading Sistem</div>
+    </div>
+
+    <!-- BACKGROUND -->
+    <div class="bg-pattern"></div>
+
+    <!-- MAIN CONTAINER -->
+    <div class="container" id="mainContainer">
+        <!-- DOWNLOADER -->
+        <div id="loaderOverlay">
+            <div class="loader"></div>
+            <div class="loader-text">Memproses</div>
+        </div>
+
+        <!-- PAGE 1: INPUT -->
+        <div id="pageInput">
+            <div class="header">
+                <h1>RIZZX</h1>
+                <div class="subtitle">Downloader TikTok</div>
+            </div>
+
+            <!-- PROFILE IMAGE -->
+            <div class="profile-container">
+                <img src="https://i.ibb.co/ZpxhvXc5/profile.jpg" 
+                     class="profile-img" 
+                     alt="DiXzX"
+                     onerror="this.src='https://images.unsplash.com/photo-1593085512500-5d55148d6f0d?w=600&h=300&fit=crop'">
+            </div>
+
+            <!-- STATUS -->
+            <div class="status">RIZZ DAN WANGLIN </div>
+
+            <!-- WHATSAPP BUTTON -->
+            <a href="https://wa.me/6285178434404?text=Halo%20DiXzX%2C%20tools%20download%20nya%20keren%20banget%20anjir!%20🔥" 
+               target="_blank" 
+               class="wa-btn">
+                💬 Chat Gw Asik Bgt
+            </a>
+
+            <div class="separator"></div>
+
+            <!-- INPUT -->
+            <div class="input-group">
+                <input type="text" 
+                       id="urlInput" 
+                       class="url-input" 
+                       placeholder="Tempel link TikTok disini Ya anjing..."
+                       autocomplete="off">
+            </div>
+
+            <!-- BUTTONS -->
+            <div class="btn-container">
+                <button class="btn btn-primary" onclick="startAction()">Download Cepet</button>
+                <button class="btn btn-secondary" onclick="pasteLink()">Tempel Di sini woi</button>
+            </div>
+
+            <button class="reset-btn" onclick="document.getElementById('urlInput').value=''">Hapus Link</button>
+
+            <!-- INSTRUCTIONS TOXIC -->
+            <div class="instructions">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <b>Tempel Link</b>
+                        <span>Copy link TikTok terus tempel disini goblok</span>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <b>Proses</b>
+                        <span>Di Liat dan Di ambil videonya tolol</span>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <b>Download</b>
+                        <span>Pilih MP4 atau MP3 kalo ga pilih Bokep bego</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FOOTER -->
+            <div class="footer">
+                <div class="copyright">
+                    © 2025 RIZZXPLORZ
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 2: RESULT -->
+        <div id="result">
+            <div class="header">
+                <h2 style="color:#fff; font-size:24px; letter-spacing:4px;">SIAP</h2>
+                <div class="subtitle">Video Siap Didownload</div>
+            </div>
+
+            <!-- VIDEO PREVIEW -->
+            <img id="videoThumb" class="video-preview" src="" alt="Thumbnail Video">
+
+            <!-- AUTHOR INFO -->
+            <div class="author-info">
+                <img id="authorImg" class="author-avatar" src="" alt="Author">
+                <div>
+                    <div class="author-name" id="authorName"></div>
+                    <div style="font-size:11px; color:#888;">Kreator TikTok</div>
+                </div>
+            </div>
+
+            <!-- VIDEO TITLE -->
+            <div class="video-title" id="videoTitle"></div>
+
+            <!-- DOWNLOAD BUTTONS -->
+            <div class="download-options">
+                <button class="download-btn" id="dlVideoBtn">Video MP4</button>
+                <button class="download-btn" id="dlMusicBtn">Audio MP3</button>
+                <button class="download-btn" onclick="downloadNoWM()">Tanpa Watermark</button>
+                <button class="download-btn" onclick="downloadThumb()">Thumbnail</button>
+            </div>
+
+            <!-- BACK BUTTON -->
+            <button class="back-btn" onclick="backToHome()">← Kembali ke Menu</button>
+        </div>
+    </div>
+
+    <script>
+        // LOADING PROGRESS 4.5 DETIK
+        let percent = 0;
+        const percentElement = document.getElementById('loadingPercent');
+        const loadingScreen = document.getElementById('initialLoading');
+        const mainContainer = document.getElementById('mainContainer');
+
+        const interval = setInterval(() => {
+            percent += 2.22;
+            if (percent > 100) percent = 100;
+            percentElement.textContent = Math.round(percent) + '%';
+            
+            if (percent >= 100) {
+                clearInterval(interval);
+                setTimeout(() => {
+                    loadingScreen.style.opacity = '0';
+                    loadingScreen.style.transition = 'opacity 0.5s';
+                    
+                    setTimeout(() => {
+                        loadingScreen.style.display = 'none';
+                        mainContainer.classList.add('show');
+                        document.getElementById('urlInput').focus();
+                    }, 500);
+                }, 300);
+            }
+        }, 90);
+
+        let currentData = null;
+
+        // FUNGSI TEMPEL
+        async function pasteLink() {
+            try {
+                const text = await navigator.clipboard.readText();
+                document.getElementById('urlInput').value = text;
+            } catch (err) {
+                alert("Gak bisa akses clipboard lu tolol! Tempel manual aja bangsat!");
+            }
+        }
+
+        // MULAI PROSES
+        function startAction() {
+            const url = document.getElementById('urlInput').value.trim();
+            if (!url) {
+                alert("Tempel link dulu goblok!");
+                return;
+            }
+
+            if (!url.includes('tiktok.com')) {
+                alert("Itu bukan link TikTok bego!");
+                return;
+            }
+
+            // Tampilkan loader
+            const loader = document.getElementById('loaderOverlay');
+            loader.style.display = 'flex';
+
+            // Sembunyikan page 1
+            const page1 = document.getElementById('pageInput');
+            const page2 = document.getElementById('result');
+            
+            page1.style.opacity = '0';
+            page1.style.transform = 'translateY(-20px)';
+            page1.style.transition = 'opacity 0.5s, transform 0.5s';
+            
+            setTimeout(() => {
+                page1.style.display = 'none';
+                page2.style.display = 'block';
+                
+                // Tampilkan page 2
+                setTimeout(() => {
+                    page2.classList.add('show');
+                }, 50);
+                
+                // Sembunyikan loader
+                loader.style.display = 'none';
+            }, 500);
+
+            // Ambil data TikTok
+            fetch(`https://www.tikwm.com/api/?url=${encodeURIComponent(url)}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.code === 0) {
+                        currentData = data.data;
+                        
+                        // Set thumbnail video
+                        document.getElementById('videoThumb').src = currentData.cover;
+                        
+                        // Set info author
+                        document.getElementById('authorImg').src = currentData.author.avatar;
+                        document.getElementById('authorName').textContent = `@${currentData.author.unique_id}`;
+                        
+                        // Set judul video
+                        document.getElementById('videoTitle').textContent = currentData.title;
+                        
+                        // Set tombol download
+                        document.getElementById('dlVideoBtn').onclick = () => downloadFile(currentData.play, 'mp4');
+                        document.getElementById('dlMusicBtn').onclick = () => downloadFile(currentData.music, 'mp3');
+                    } else {
+                        alert("Gagal proses link TikTok lu! Cek lagi linknya bego!");
+                        backToHome();
+                    }
+                })
+                .catch(error => {
+                    console.error("Error:", error);
+                    alert("Error jaringan goblok! Coba lagi!");
+                    backToHome();
+                });
+        }
+
+        // KEMBALI KE HOME
+        function backToHome() {
+            const page1 = document.getElementById('pageInput');
+            const page2 = document.getElementById('result');
+            
+            // Sembunyikan page 2
+            page2.classList.remove('show');
+            page2.style.opacity = '0';
+            page2.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                page2.style.display = 'none';
+                page1.style.display = 'block';
+                
+                // Tampilkan page 1
+                setTimeout(() => {
+                    page1.style.opacity = '1';
+                    page1.style.transform = 'translateY(0)';
+                }, 50);
+                
+                // Hapus input
+                document.getElementById('urlInput').value = '';
+                currentData = null;
+            }, 500);
+        }
+
+        // FUNGSI DOWNLOAD
+        function downloadFile(url, type) {
+            const loader = document.getElementById('loaderOverlay');
+            loader.style.display = 'flex';
+            
+            setTimeout(() => {
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `DIXZX_${Date.now()}.${type}`;
+                a.target = '_blank';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                
+                loader.style.display = 'none';
+            }, 1000);
+        }
+
+        function downloadNoWM() {
+            if (currentData && currentData.wmplay) {
+                downloadFile(currentData.wmplay, 'mp4');
+            } else if (currentData) {
+                downloadFile(currentData.play, 'mp4');
+            }
+        }
+
+        function downloadThumb() {
+            if (currentData) {
+                downloadFile(currentData.cover, 'jpg');
+            }
+        }
+
+        // ENTER KEY SUPPORT
+        document.getElementById('urlInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                startAction();
+            }
+        });
+    </script>
+</body>
+</html>
